@@ -1,0 +1,24 @@
+definition_version: 2
+entities:
+  data_marketplace:
+    type: streamlit
+    identifier:
+      name: DATA_MARKETPLACE_APP
+      database: DATA_MARKETPLACE
+      schema: APP
+    query_warehouse: COMPUTE_WH
+    compute_pool: MARKETPLACE_POOL
+    runtime_name: SYSTEM$ST_CONTAINER_RUNTIME_PY3_11
+    external_access_integrations:
+      - PYPI_ACCESS_INTEGRATION
+    main_file: streamlit_app.py
+    artifacts:
+      - streamlit_app.py
+      - pyproject.toml
+      - app_pages/browse_catalog.py
+      - app_pages/manage_products.py
+      - app_pages/approve_requests.py
+      - utils/__init__.py
+      - utils/connection.py
+      - utils/grants.py
+      - utils/notifications.py

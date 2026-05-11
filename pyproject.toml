@@ -1,0 +1,10 @@
+[project]
+name = "data-marketplace"
+version = "1.0.0"
+description = "Internal Data Marketplace - Single account data product management"
+requires-python = ">=3.11"
+dependencies = [
+    "snowflake-connector-python>=3.3.0",
+    "snowflake-snowpark-python>=1.15.0",
+    "streamlit>=1.38.0",
+]
