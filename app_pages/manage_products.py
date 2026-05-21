@@ -1,10 +1,9 @@
 import json
 import streamlit as st
 import pandas as pd
-from utils.connection import get_connection, get_session, get_current_user
+from utils.connection import get_owner_session, get_current_user
 
-conn = get_connection()
-session = get_session()
+session = get_owner_session()
 user = get_current_user()
 
 st.title(":material/inventory_2: Manage data products")
@@ -36,6 +35,12 @@ with tab_create:
             help="Select one or more schemas to include in this data product"
         )
 
+    st.subheader("Approval settings")
+    dual_approval = st.checkbox(
+        "Require dual approval (two authorizers must approve)",
+        help="When enabled, access requests for this product require approval from two different authorizers before access is granted."
+    )
+
     if st.button("Create data product", type="primary", icon=":material/add:"):
         if not name:
             st.error("Product name is required.")
@@ -53,9 +58,9 @@ with tab_create:
                 schemas_sql = ", ".join([f"'{s}'" for s in full_schemas])
                 session.sql(
                     f"INSERT INTO DATA_MARKETPLACE.APP.DATA_PRODUCTS "
-                    f"(NAME, DESCRIPTION, SLA, OWNER_NAME, OWNER_EMAIL, SCHEMAS, CREATED_BY) "
+                    f"(NAME, DESCRIPTION, SLA, OWNER_NAME, OWNER_EMAIL, SCHEMAS, CREATED_BY, REQUIRES_DUAL_APPROVAL) "
                     f"SELECT '{name}', '{description}', '{sla}', '{owner_name}', "
-                    f"'{owner_email}', ARRAY_CONSTRUCT({schemas_sql}), '{user}'"
+                    f"'{owner_email}', ARRAY_CONSTRUCT({schemas_sql}), '{user}', {dual_approval}"
                 ).collect()
                 st.success(f"Data product '{name}' created successfully!")
                 st.rerun()

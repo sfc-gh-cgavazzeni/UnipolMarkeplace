@@ -1,5 +1,5 @@
 import streamlit as st
-from utils.connection import get_current_user, get_current_role, detect_persona, PERSONA_LABELS
+from utils.connection import get_caller_connection, get_current_user, get_current_role, detect_persona, PERSONA_LABELS
 
 st.set_page_config(
     page_title="Data Marketplace",
@@ -7,22 +7,16 @@ st.set_page_config(
     layout="wide",
 )
 
+_ = get_caller_connection()
+
 user = get_current_user()
 role = get_current_role()
-
-detected_persona = detect_persona(role)
+persona = detect_persona(role)
 
 with st.sidebar:
     st.markdown(f"**:material/person: {user}**")
-    st.caption(f"Active role: `{role}`")
-
-    persona = st.selectbox(
-        "View as",
-        options=["business_user", "data_steward", "authorizer"],
-        format_func=lambda x: PERSONA_LABELS[x],
-        index=["business_user", "data_steward", "authorizer"].index(detected_persona),
-        key="persona_selector",
-    )
+    st.caption(f"Role: `{role}`")
+    st.badge(PERSONA_LABELS[persona], icon=":material/badge:", color="blue")
 
 pages = []
 

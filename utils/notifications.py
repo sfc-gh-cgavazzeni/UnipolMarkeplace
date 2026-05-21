@@ -1,8 +1,8 @@
-from utils.connection import get_session
+from utils.connection import get_owner_session
 
 
 def send_request_notification(to_email: str, product_name: str, requestor: str):
-    session = get_session()
+    session = get_owner_session()
     subject = f"Data Marketplace: New access request for '{product_name}'"
     body = (
         f"A new access request has been submitted.\\n\\n"
@@ -20,7 +20,7 @@ def send_request_notification(to_email: str, product_name: str, requestor: str):
 
 
 def send_approval_notification(to_email: str, product_name: str, status: str, reason: str = ""):
-    session = get_session()
+    session = get_owner_session()
     if status == "APPROVED":
         subject = f"Data Marketplace: Access APPROVED for '{product_name}'"
         body = (
